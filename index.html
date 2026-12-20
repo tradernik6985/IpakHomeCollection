@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>IpakHome | خانه‌ای برای بهتر زندگی کردن</title>
+<meta name="description" content="فروشگاه اینترنتی IpakHome؛ کالای خواب، منسوجات و لوازم آشپزخانه">
+<link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{--navy:#1b2a49;--ink:#1d2433;--muted:#5f6b7a;--bg:#f3f5f8;--card:#fff;--line:#e0e5ec;--gold:#c9a24a;--sage:#dfe9e3}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:90px}
+body{font-family:Vazirmatn,Tahoma,sans-serif;background:var(--bg);color:var(--ink);line-height:1.8}
+a{color:inherit;text-decoration:none}
+button{font:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.wrap{max-width:1120px;margin:0 auto;padding:0 20px}
+.topbar{background:var(--navy);color:#fff;text-align:center;font-size:.85rem;padding:6px 12px}
+header{position:sticky;top:0;z-index:20;background:#fff;border-bottom:1px solid var(--line)}
+.bar{display:flex;align-items:center;justify-content:space-between;height:68px;gap:16px}
+.brand{font-weight:800;font-size:1.4rem;color:var(--navy);line-height:1.2}
+.brand small{display:block;font-size:.6rem;letter-spacing:.2em;color:var(--gold);font-weight:600}
+nav{display:flex;gap:24px}
+nav a{font-weight:600;color:var(--muted);padding:4px 0;border-bottom:2px solid transparent}
+nav a:hover{color:var(--navy);border-color:var(--gold)}
+.cart{background:var(--navy);color:#fff;border:0;border-radius:10px;padding:6px 14px;font-weight:600}
+.cart b{background:var(--gold);color:var(--navy);border-radius:99px;padding:0 8px;margin-right:6px;font-size:.85rem}
+.menu{display:none;background:none;border:1px solid var(--line);border-radius:8px;width:40px;height:40px;font-size:1.3rem}
+
+.hero{background:linear-gradient(135deg,#1b2a49,#2d4470);color:#fff;padding:72px 0}
+.hero .wrap{display:grid;grid-template-columns:1.2fr 1fr;gap:32px;align-items:center}
+.hero small{color:var(--gold);letter-spacing:.2em;font-weight:600}
+.hero h1{font-size:clamp(2rem,5vw,3.2rem);line-height:1.4;font-weight:800;margin:8px 0 12px}
+.hero p{opacity:.85;margin-bottom:24px}
+.btn{display:inline-block;background:var(--gold);color:var(--navy);font-weight:800;padding:12px 28px;border-radius:10px;border:0}
+.hero .art{font-size:7rem;text-align:center;filter:drop-shadow(0 12px 24px rgba(0,0,0,.3))}
+
+.feat{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:-32px;position:relative}
+.feat div{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px;display:flex;gap:12px;align-items:center}
+.feat span{font-size:1.8rem}
+.feat b{display:block}
+.feat small{color:var(--muted)}
+
+section{padding:56px 0 0}
+h2{font-size:1.6rem;color:var(--navy);font-weight:800}
+.head{display:flex;justify-content:space-between;align-items:end;margin-bottom:20px;flex-wrap:wrap;gap:8px}
+.cats{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.cat{border-radius:16px;padding:28px 24px;min-height:150px;display:flex;flex-direction:column;justify-content:space-between;font-weight:800;font-size:1.2rem;border:0;text-align:right;color:var(--navy)}
+.cat span{font-size:2.6rem}
+.cat:hover{transform:translateY(-3px)}
+.cat{transition:transform .15s}
+
+.filters{display:flex;gap:8px;flex-wrap:wrap}
+.filters button{background:#fff;border:1px solid var(--line);border-radius:99px;padding:2px 16px;color:var(--ink)}
+.filters button[aria-pressed=true]{background:var(--navy);color:#fff;border-color:var(--navy)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:20px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;overflow:hidden;position:relative;display:flex;flex-direction:column}
+.thumb{height:170px;display:grid;place-items:center;font-size:4rem}
+.badge{position:absolute;top:10px;right:10px;background:var(--gold);color:var(--navy);font-weight:800;font-size:.8rem;border-radius:8px;padding:0 8px}
+.info{padding:14px 16px 16px;display:flex;flex-direction:column;gap:2px;flex:1}
+.info small{color:var(--muted)}
+.info h3{font-size:1rem}
+.row{display:flex;justify-content:space-between;align-items:center;margin-top:auto;padding-top:10px}
+.price{font-weight:800;color:var(--navy)}
+.add{background:var(--navy);color:#fff;border:0;border-radius:8px;padding:2px 14px}
+.add.ok{background:#2f7d5b}
+
+.banner{margin-top:56px;background:var(--sage);border-radius:20px;padding:48px 32px;text-align:center}
+.banner small{letter-spacing:.2em;color:#4c6b59;font-weight:600}
+.banner h2{margin:4px 0}
+.banner p{color:var(--muted);margin-bottom:20px}
+
+footer{background:var(--navy);color:#cdd6e6;margin-top:64px;padding:48px 0 20px}
+.fgrid{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:24px}
+footer h4{color:#fff;margin-bottom:8px}
+footer a{display:block;opacity:.85}
+footer a:hover{opacity:1;color:var(--gold)}
+.copy{border-top:1px solid #34456b;margin-top:28px;padding-top:16px;text-align:center;font-size:.85rem}
+
+@media (max-width:820px){
+  .menu{display:block}
+  nav{display:none;position:absolute;top:68px;right:0;left:0;background:#fff;flex-direction:column;gap:0;padding:8px 20px;border-bottom:1px solid var(--line)}
+  nav.open{display:flex}
+  nav a{padding:10px 0}
+  .hero .wrap{grid-template-columns:1fr}
+  .hero .art{display:none}
+  .feat,.cats,.fgrid{grid-template-columns:1fr 1fr}
+}
+@media (max-width:520px){.feat,.cats,.fgrid{grid-template-columns:1fr}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+
+<div class="topbar">ارسال سریع به سراسر کشور • خرید مطمئن • پشتیبانی واقعی</div>
+
+<header>
+  <div class="wrap bar">
+    <button class="menu" id="menu" aria-label="منو">☰</button>
+    <a class="brand" href="#home">IpakHome<small>FOR A BETTER HOME</small></a>
+    <nav id="nav">
+      <a href="#home">صفحه اصلی</a>
+      <a href="#products" data-cat="کالای خواب">کالای خواب</a>
+      <a href="#products" data-cat="منسوجات">منسوجات</a>
+      <a href="#products" data-cat="کالای آشپزخانه">کالای آشپزخانه</a>
+      <a href="#contact">تماس با ما</a>
+    </nav>
+    <button class="cart" aria-label="سبد خرید">🛒<b id="count">۰</b></button>
+  </div>
+</header>
+
+<main id="home">
+  <div class="hero">
+    <div class="wrap">
+      <div>
+        <small>COMFORT IN EVERY DETAIL</small>
+        <h1>خانه‌ای گرم‌تر با انتخاب‌های بهتر</h1>
+        <p>کالای خواب، منسوجات و لوازم آشپزخانه با کیفیت بالا و طراحی خاص</p>
+        <a class="btn" href="#products">مشاهده محصولات ←</a>
+      </div>
+      <div class="art" aria-hidden="true">🛏️</div>
+    </div>
+  </div>
+
+  <div class="wrap">
+    <div class="feat">
+      <div><span>🛡️</span><p><b>ضمانت اصالت کالا</b><small>خرید با اطمینان</small></p></div>
+      <div><span>🚚</span><p><b>ارسال سریع</b><small>به سراسر کشور</small></p></div>
+      <div><span>💳</span><p><b>پرداخت امن</b><small>با درگاه‌های معتبر</small></p></div>
+      <div><span>🎧</span><p><b>پشتیبانی واقعی</b><small>پاسخگویی در کمترین زمان</small></p></div>
+    </div>
+
+    <section>
+      <div class="cats">
+        <button class="cat" data-cat="کالای آشپزخانه" style="background:#f1e3d3"><span>🍽️</span>کالای آشپزخانه ←</button>
+        <button class="cat" data-cat="منسوجات" style="background:#dfe6f3"><span>🧺</span>منسوجات ←</button>
+        <button class="cat" data-cat="کالای خواب" style="background:#e2eee6"><span>🛌</span>کالای خواب ←</button>
+      </div>
+    </section>
+
+    <section id="products">
+      <div class="head">
+        <div><small style="color:var(--gold);font-weight:600">انتخابی از پرفروش‌ها</small><h2>محصولات محبوب</h2></div>
+        <div class="filters" id="filters"></div>
+      </div>
+      <div class="grid" id="grid"></div>
+    </section>
+
+    <div class="banner">
+      <small>IPAKHOME COLLECTION</small>
+      <h2>زیبایی در جزئیات خانه</h2>
+      <p>مجموعه‌ای از بهترین‌ها برای زندگی راحت‌تر</p>
+      <a class="btn" href="#products">مشاهده دسته‌بندی‌ها ←</a>
+    </div>
+  </div>
+</main>
+
+<footer id="contact">
+  <div class="wrap">
+    <div class="fgrid">
+      <div><div class="brand" style="color:#fff">IpakHome<small>FOR A BETTER HOME</small></div><p style="margin-top:8px">فروشگاه اینترنتی کالای خواب، منسوجات و لوازم آشپزخانه</p></div>
+      <div><h4>دسترسی سریع</h4><a href="#home">صفحه اصلی</a><a href="#products" data-cat="کالای خواب">کالای خواب</a><a href="#products" data-cat="منسوجات">منسوجات</a><a href="#products" data-cat="کالای آشپزخانه">کالای آشپزخانه</a></div>
+      <div><h4>راهنمای خرید</h4><a href="#">روش‌های ارسال</a><a href="#">پرداخت و فاکتور</a><a href="#">شرایط بازگشت کالا</a><a href="#">سوالات متداول</a></div>
+      <div><h4>ارتباط با ما</h4><p>پشتیبانی: ۰۲۱-۱۲۳۴۵۶۷۸</p><p>info@ipakhome.com</p><p>Instagram · Telegram</p></div>
+    </div>
+    <div class="copy">© ۲۰۲۶ IpakHome — همه حقوق محفوظ است.</div>
+  </div>
+</footer>
+
+<script>
+// محصولات خودتان را اینجا تغییر دهید. price به تومان است، off درصد تخفیف.
+const PRODUCTS=[
+ {n:"ست لوازم آشپزخانه ۱۲ پارچه",cat:"کالای آشپزخانه",price:1790000,off:10,icon:"🍳",c:"#f1e3d3"},
+ {n:"ست روتختی دو نفره",cat:"کالای خواب",price:2390000,off:20,icon:"🛏️",c:"#e2eee6"},
+ {n:"حوله استخری سایز بزرگ",cat:"منسوجات",price:790000,off:10,icon:"🏖️",c:"#dfe6f3"},
+ {n:"سرویس پذیرایی ۲۴ پارچه",cat:"کالای آشپزخانه",price:2970000,off:15,icon:"🍽️",c:"#f1e3d3"},
+ {n:"بالش طبی مموری فوم",cat:"کالای خواب",price:890000,off:0,icon:"💤",c:"#e2eee6"},
+ {n:"ست حوله سه‌تکه",cat:"منسوجات",price:1250000,off:5,icon:"🛁",c:"#dfe6f3"}
+];
+const fa=n=>Number(n).toLocaleString('fa-IR'), $=id=>document.getElementById(id);
+let filter="همه", count=0;
+function filters(){
+  $('filters').innerHTML=["همه",...new Set(PRODUCTS.map(p=>p.cat))]
+   .map(c=>`<button aria-pressed="${c===filter}" data-cat="${c}">${c}</button>`).join('');
+}
+function grid(){
+  $('grid').innerHTML=PRODUCTS.filter(p=>filter==="همه"||p.cat===filter).map(p=>`
+  <article class="card">
+    ${p.off?`<span class="badge">${fa(p.off)}٪</span>`:''}
+    <div class="thumb" style="background:${p.c}" aria-hidden="true">${p.icon}</div>
+    <div class="info"><small>${p.cat}</small><h3>${p.n}</h3>
+      <div class="row"><span class="price">${fa(p.price)} تومان</span><button class="add">افزودن</button></div>
+    </div></article>`).join('');
+}
+function setFilter(c){filter=c;filters();grid()}
+document.addEventListener('click',e=>{
+  const t=e.target.closest('[data-cat]');
+  if(t){ setFilter(t.dataset.cat); if(!t.closest('#filters')) $('products').scrollIntoView(); $('nav').classList.remove('open'); }
+  const a=e.target.closest('.add');
+  if(a){ $('count').textContent=fa(++count); a.textContent='اضافه شد ✓'; a.classList.add('ok');
+    setTimeout(()=>{a.textContent='افزودن';a.classList.remove('ok')},1200); }
+});
+$('menu').onclick=()=>$('nav').classList.toggle('open');
+filters();grid();
+</script>
+</body>
+</html>
